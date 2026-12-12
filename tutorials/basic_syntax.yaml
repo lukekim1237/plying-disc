@@ -1,0 +1,16 @@
+# https://onlineyamltools.com/ to validate
+
+microservice: 
+  # '-' to make a list within the object
+  - app: user-authentication
+    port: 9000
+    version: 1.7
+    deployed: off # on / yes (3 options)
+  - app: shopping-cart
+    port: 9002
+    # works for primitive (non-object) lists
+    version: [1.9, 2.0, 2.1] 
+
+microservices:
+  - user-authentication
+  - shopping-cart
