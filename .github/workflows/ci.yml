@@ -1,22 +1,30 @@
-name: CI
-on: 
-  - push
-  - pull_request
-jobs:
-  tests:
-    runs-on: ubuntu-latest
-    steps:
+name: CI                   
+on:                          
+  - push                     
+  - pull_request            
+jobs:               
+  # add() returns the right answer for one input, 
+  # and your C code compiles cleanly with warnings on, on a standard Linux machine.          
+  tests:                      
+    runs-on: ubuntu-latest    
+    steps:                  
       - name: Check out code
-        uses: actions/checkout@v4           # get your code onto the runner
+        uses: actions/checkout@v4
       - name: Compile tests
         run: gcc -Wall -Wextra -I. src/add.c tests/testadd.c -o testadd
       - name: Run tests
         run: ./testadd
-  sketch:
-    runs-on: ubuntu-latest
+
+      #  
+      #  actions/checkout@v4 copies your repo onto the machine.
+      #  gcc -Wall -Wextra -I. src/add.c tests/testadd.c -o testadd compiles your add() function and your test into one program called testadd. -Wall -Wextra turns on extra warnings, and -I. lets gcc find add.h in the root.
+      # ./testadd runs it. The program calls add(5, 3), prints PASS and exits 0 if the answer is 8, or prints FAIL and exits 1 if not.
+  # the sketch is valid code that compiles for the Uno.
+  sketch:                     # to-do list #2, completely separate
+    runs-on: ubuntu-latest    # its own fresh machine
     steps:
       - name: Check out code
-        uses: actions/checkout@v4            # get your code onto the runner
+        uses: actions/checkout@v4
       - name: Set up Arduino CLI
         uses: arduino/setup-arduino-cli@v2
       - name: Install Arduino AVR core
@@ -25,3 +33,7 @@ jobs:
           arduino-cli core install arduino:avr
       - name: Compile sketch
         run: arduino-cli compile --fqbn arduino:avr:uno sketch/sketch
+
+       # arduino/setup-arduino-cli@v2 installs the arduino-cli tool.
+        # arduino-cli core update-index and core install arduino:avr download the Arduino Uno's compiler and libraries.
+        # arduino-cli compile --fqbn arduino:avr:uno sketch/sketch compiles your blink sketch for the Uno board. It builds the program but doesn't run it or upload it anywhere.
