@@ -1,5 +1,6 @@
 // C++ code
 //
+#include <Arduino.h>
 
 void setup()
 {
